@@ -1,0 +1,64 @@
+
+/* Coffee Theme - Project 03 */
+
+body {
+    background-color: #f5e6d3;
+    color: #3e2723;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    margin: 40px auto;
+    max-width: 1000px;
+    padding: 20px;
+    line-height: 1.7;
+}
+
+h1 {
+    background-color: #3e2723;
+    color: #ffffff;
+    text-align: center;
+    font-size: 32px;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+h2 {
+    color: #795548;
+    border-bottom: 2px solid #c69c6d;
+    padding-bottom: 8px;
+}
+
+h3 {
+    color: #6f4e37;
+}
+
+p {
+    margin-bottom: 18px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+a {
+    color: #6f4e37;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #b07840;
+    text-decoration: underline;
+}
+
+hr {
+    border: 1px solid #c69c6d;
+}
+
+canvas {
+    max-width: 100%;
+    height: auto !important;
+    background-color: #fffaf3;
+    border: 1px solid #c69c6d;
+    border-radius: 12px;
+    padding: 10px;
+}

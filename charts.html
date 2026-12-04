@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Caffeine Survey - Charts</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <h1>Caffeine Survey Charts</h1>
+
+    <p>
+        <a href="index.html">Home</a> |
+        <a href="analysis.html">Analysis</a> |
+        <a href="charts.html">Charts</a> |
+        <a href="results.html">Results</a>
+    </p>
+
+    <hr>
+
+    <h2>Data Visualization</h2>
+
+    <p>
+        These charts represent 25 data entries,
+        including 7 original survey responses (28%)
+        and 18 AI-generated sample responses (72%).
+        The charts compare caffeine consumption habits
+        between student-athletes and non-athletes.
+    </p>
+
+    <h2>Chart 1: Most Popular Caffeine Products</h2>
+
+    <canvas id="productChart"></canvas>
+
+    <p>
+        Coffee and energy drinks were the most popular
+        products, with 8 responses each (32%).
+        Pre-workout accounted for 16%, tea accounted
+        for 8%, and 12% reported not consuming caffeine.
+    </p>
+
+    <h2>Chart 2: Student-Athletes and Non-Athletes</h2>
+
+    <div style="max-width: 450px; margin: auto;">
+        <canvas id="groupChart"></canvas>
+    </div>
+
+    <p>
+        The dataset includes 12 student-athletes (48%)
+        and 13 non-athletes (52%).
+        This provides a relatively balanced comparison
+        between the two groups.
+    </p>
+
+    <h2>Chart 3: Caffeine Use Before Exercise</h2>
+
+    <canvas id="exerciseChart"></canvas>
+
+    <p>
+        Nine out of 12 student-athletes (75%) reported
+        consuming caffeine before exercise at least rarely,
+        compared with five out of 13 non-athletes (38.5%).
+    </p>
+
+    <p>
+        This category includes Rarely, Sometimes,
+        and Almost Every Workout responses.
+    </p>
+
+    <h2>Chart 4: Caffeinated Pre-workout Use</h2>
+
+    <canvas id="preworkoutChart"></canvas>
+
+    <p>
+        Nine out of 12 student-athletes (75%)
+        answered Yes or Sometimes to caffeinated
+        pre-workout use, compared with one out of
+        13 non-athletes (7.7%).
+    </p>
+
+    <p>
+        This difference supports the original prediction
+        within the combined dataset.
+    </p>
+
+    <h2>Data Limitations</h2>
+
+    <p>
+        Because 72% of the dataset was generated using
+        AI, these charts demonstrate patterns within
+        the combined dataset rather than confirmed
+        behavior across Huntington University.
+    </p>
+
+    <script>
+
+        Chart.defaults.font.family = 'Arial';
+        Chart.defaults.color = '#3d2922';
+
+        // Chart 1: Popular Caffeine Products
+
+        new Chart(document.getElementById('productChart'), {
+            type: 'bar',
+            data: {
+                labels: [
+                    'Coffee',
+                    'Energy Drink',
+                    'Pre-workout',
+                    'Tea',
+                    'None'
+                ],
+                datasets: [{
+                    label: 'Number of Responses',
+                    data: [8, 8, 4, 2, 3],
+                    backgroundColor: [
+                        '#6f4e37',
+                        '#292929',
+                        '#b08968',
+                        '#ddb892',
+                        '#a0a0a0'
+                    ],
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        },
+                        title: {
+                            display: true,
+                            text: 'Number of Responses'
+                        }
+                    }
+                }
+            }
+        });
+
+
+        // Chart 2: Survey Participants
+
+        new Chart(document.getElementById('groupChart'), {
+            type: 'doughnut',
+            data: {
+                labels: [
+                    'Student-Athletes (48%)',
+                    'Non-Athletes (52%)'
+                ],
+                datasets: [{
+                    data: [12, 13],
+                    backgroundColor: [
+                        '#6f4e37',
+                        '#d7bda6'
+                    ],
+                    borderColor: '#ffffff',
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+
+        // Chart 3: Caffeine Before Exercise
+
+        new Chart(document.getElementById('exerciseChart'), {
+            type: 'bar',
+            data: {
+                labels: [
+                    'Student-Athletes',
+                    'Non-Athletes'
+                ],
+                datasets: [{
+                    label: 'Caffeine Use Before Exercise (%)',
+                    data: [75, 38.46],
+                    backgroundColor: [
+                        '#6f4e37',
+                        '#292929'
+                    ],
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: 'Percentage (%)'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+
+        // Chart 4: Caffeinated Pre-workout
+
+        new Chart(document.getElementById('preworkoutChart'), {
+            type: 'bar',
+            data: {
+                labels: [
+                    'Student-Athletes',
+                    'Non-Athletes'
+                ],
+                datasets: [{
+                    label: 'Pre-workout: Yes or Sometimes (%)',
+                    data: [75, 7.69],
+                    backgroundColor: [
+                        '#6f4e37',
+                        '#292929'
+                    ],
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: 'Percentage (%)'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+    </script>
+
+</body>
+</html>
